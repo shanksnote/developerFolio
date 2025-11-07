@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            border: 2px solid #333;
+            height: 667px;
+            overflow: hidden;
+            position: relative;
+        }
+        iframe {
+            width: 375px;
+            height: 667px;
+            border: none;
+            transform-origin: 0 0;
+        }
+        .info {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">Mobile View Test (375px x 667px - iPhone SE)</div>
+    <div class="container">
+        <iframe src="http://localhost:3000"></iframe>
+    </div>
+    <div style="margin-top: 20px; text-align: center;">
+        <p><strong>Test Instructions:</strong></p>
+        <ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>Click the hamburger menu icon (three lines) in the top right</li>
+            <li>The menu should open showing navigation items and theme toggle</li>
+            <li>Click the theme toggle switch (sun/moon icon)</li>
+            <li>The menu should automatically close after toggling</li>
+        </ol>
+    </div>
+</body>
+</html>
