@@ -3,6 +3,7 @@
 /*React-headroom*/
 .headroom-wrapper {
   max-height: 100px;
+  z-index: 1000;
 }
 
 /* header */
@@ -10,6 +11,7 @@
 .dark-menu {
   background-color: $darkBackground !important;
   color: $textColorDark;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 .dark-menu li a {
@@ -18,6 +20,8 @@
 
 .dark-menu li a:hover {
   background-color: $buttonColor !important;
+  color: #fff !important;
+  transform: translateX(5px);
 }
 
 .header {
@@ -25,6 +29,8 @@
   max-width: 100%;
   padding: 15px 20px;
   margin: 0px auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
 }
 
 .header ul {
@@ -36,6 +42,11 @@
 
 .grey-color {
   color: $subTitle;
+  transition: color 0.3s ease;
+}
+
+.header .logo:hover .grey-color {
+  color: $buttonColor;
 }
 
 .header li a {
@@ -43,11 +54,32 @@
   padding: 15px 20px;
   color: $textColor;
   text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.header li a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: $buttonColor;
+  transition: width 0.3s ease;
+}
+
+.header li a:hover::before {
+  width: 100%;
 }
 
 .header li a:hover,
 .header .menu-btn:hover {
   background-color: $headerHoverBG;
+  color: $buttonColor;
 }
 
 .header .logo {
@@ -58,6 +90,8 @@
   text-decoration: none;
   margin-top: 10px;
   line-height: normal;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .header .logo-name {
@@ -66,6 +100,10 @@
   font-variant-ligatures: no-common-ligatures;
   -webkit-font-variant-ligatures: no-common-ligatures;
   padding: 0 10px;
+  background: linear-gradient(135deg, $buttonColor, $buttonHover);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* menu */
@@ -73,7 +111,7 @@
 .header .menu {
   clear: both;
   max-height: 0;
-  transition: max-height 0.2s ease-out;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* menu icon */
@@ -85,6 +123,12 @@
   padding: 28px 20px;
   position: relative;
   user-select: none;
+  transition: transform 0.3s ease;
+  z-index: 1001;
+}
+
+.header .menu-icon:hover {
+  transform: scale(1.1);
 }
 
 .header .menu-icon .navicon {
@@ -92,8 +136,9 @@
   display: block;
   height: 2px;
   position: relative;
-  transition: background 0.2s ease-out;
-  width: 18px;
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 20px;
+  border-radius: 2px;
 }
 
 .header .menu-icon .navicon-dark {
@@ -107,8 +152,9 @@
   display: block;
   height: 100%;
   position: absolute;
-  transition: all 0.2s ease-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
+  border-radius: 2px;
 }
 
 .header .menu-icon .navicon-dark:before,
@@ -118,16 +164,17 @@
   display: block;
   height: 100%;
   position: absolute;
-  transition: all 0.2s ease-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   width: 100%;
+  border-radius: 2px;
 }
 
 .header .menu-icon .navicon:before {
-  top: 5px;
+  top: 6px;
 }
 
 .header .menu-icon .navicon:after {
-  top: -5px;
+  top: -6px;
 }
 
 /* menu btn */
@@ -137,7 +184,9 @@
 }
 
 .header .menu-btn:checked ~ .menu {
-  max-height: 486px;
+  max-height: 600px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .header .menu-btn:checked ~ .menu-icon .navicon {
@@ -146,37 +195,124 @@
 
 .header .menu-btn:checked ~ .menu-icon .navicon:before {
   transform: rotate(-45deg);
+  top: 0;
 }
 
 .header .menu-btn:checked ~ .menu-icon .navicon:after {
   transform: rotate(45deg);
-}
-
-.header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:before,
-.header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:after {
   top: 0;
 }
 
-/* 48em = 768px */
+/* Mobile menu styling */
+@media (max-width: 47.9em) {
+  .header .menu {
+    background: rgba(255, 255, 255, 0.98);
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    padding-top: 80px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 
+  .dark-menu.menu {
+    background: rgba(23, 28, 40, 0.98) !important;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .header li {
+    opacity: 0;
+    animation: fadeInUp 0.3s ease forwards;
+  }
+
+  .header li:nth-child(1) { animation-delay: 0.1s; }
+  .header li:nth-child(2) { animation-delay: 0.15s; }
+  .header li:nth-child(3) { animation-delay: 0.2s; }
+  .header li:nth-child(4) { animation-delay: 0.25s; }
+  .header li:nth-child(5) { animation-delay: 0.3s; }
+  .header li:nth-child(6) { animation-delay: 0.35s; }
+  .header li:nth-child(7) { animation-delay: 0.4s; }
+  .header li:nth-child(8) { animation-delay: 0.45s; }
+  .header li:nth-child(9) { animation-delay: 0.5s; }
+
+  .header li a {
+    padding: 18px 30px;
+    font-size: 1.1em;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+  }
+
+  .header li a:hover {
+    border-left-color: $buttonColor;
+    padding-left: 40px;
+    background: linear-gradient(90deg, rgba(85, 25, 139, 0.1), transparent);
+  }
+
+  .dark-menu li a:hover {
+    background: linear-gradient(90deg, rgba(85, 25, 139, 0.3), transparent) !important;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Desktop menu styling */
 @media (min-width: 48em) {
   .header li {
     float: left;
   }
+  
   .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
+  
   .header .menu {
     max-height: none;
+    display: flex;
+    align-items: center;
   }
+  
   .header .menu-icon {
     display: none;
   }
+
+  .header li a {
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin: 0 4px;
+  }
+
+  .header li a:hover {
+    background-color: rgba(85, 25, 139, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark-menu li a:hover {
+    background-color: rgba(85, 25, 139, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(85, 25, 139, 0.2);
+  }
 }
+
 @media (max-width: 960px) and (min-width: 768px) {
   .header {
     font-size: 12px;
+  }
+
+  .header li a {
+    padding: 10px 14px;
   }
 }
